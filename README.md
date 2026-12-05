@@ -1,125 +1,52 @@
 # SEO Focus Editor
 
-A distraction-free, local-first, open-source SEO and content optimization editor built with React and TypeScript. Write directly in the browser with real-time content scoring, readability metrics, keyword density analysis, E-E-A-T signals, JSON-LD schema generation, and optional **Bring-Your-Own-Key (BYOK)** AI assistance—with no accounts, paywalls, or backend required.
+Write, edit, and review SEO content in one browser workspace. SEO Focus Editor gives writers and SEO teams live feedback on readability, keyword use, headings, metadata, and links without interrupting the draft.
 
----
+**[Open the live editor](https://seo-focus-content-editor.vercel.app/)** · No account or API key needed for the built-in checks.
 
-## ✨ Feature Highlights
+## What you can do
 
-### ✍️ Distraction-Free Rich Text Editor
-- **Direct Editor Experience**: Opens straight into your workspace with zero login gates or artificial word limits.
-- **Rich Formatting Toolbar**: Undo/Redo, block selector (`Paragraph`, `H1`–`H6`, `Quote`, `Code Block`), inline formatting (`Bold`, `Italic`, `Underline`, `Strikethrough`, `Subscript`, `Superscript`), plus modals for inserting tables, images, horizontal dividers, and links.
-- **Long-Paragraph Detection**: Automatically flags overly dense paragraphs (`>150` words) directly in the editor.
+- **Write and format drafts.** Use a rich-text editor for articles, landing pages, and content refreshes. Add headings, tables, images, and links, and navigate longer drafts with a clickable outline.
+- **Improve readability.** See word count, estimated reading time, and Flesch Reading Ease. Find long sentences, dense paragraphs, and repeated sentence openings.
+- **Review keyword use.** Track a primary keyword and up to three secondary keywords. Highlight them in the draft and inspect the frequency of one- to four-word phrases.
+- **Check on-page SEO before publishing.** Review title and meta description lengths, heading structure, and internal and external links. Use the content health score and E-E-A-T suggestions to decide what to review next.
+- **Prepare structured data.** Write FAQs and copy `Article` and `FAQPage` JSON-LD for your publishing workflow.
+- **Work across formats.** Manage drafts in your browser and import or export Markdown, HTML, plain text, or JSON. You can also copy Markdown directly.
 
-### 📊 Real-Time Insights & Readability
-- **Content Health Score (`0–100`)**: Live composite score across Meta Tags, Heading Structure, Keyword Optimization, Content Quality, and Link Structure.
-- **Readability Analysis**: Real-time Flesch Reading Ease score, difficulty classification, total words, sentences, paragraphs, and estimated reading time.
-- **E-E-A-T Scoring**: Breakdown across **Experience**, **Expertise**, **Authoritativeness**, and **Trustworthiness**.
-- **Interactive Outline**: Clickable `H1–H4` heading tree to jump directly to any section in your draft.
+## A quick workflow
 
-### 🎯 Keyword Targeting & N-Gram Density
-- **Primary & Secondary Targets**: Track one primary keyword and up to three secondary keywords simultaneously.
-- **1W–4W Phrase Density Table**: Live word and multi-word phrase frequency, count, and percentage density with search filtering and color-coded over/under-optimization indicators.
-- **In-Editor Keyword Highlighting**: Toggle visual highlights across your draft for primary and secondary keywords.
-- **NLP Entities**: Automatic extraction of key entities detected in your copy.
+1. Start a new draft or import an existing article.
+2. Add your target keyword and, if you want to classify links, your site domain.
+3. Review readability, headings, metadata, and links. Fix what makes the draft clearer or more useful.
+4. Export the article and review any generated JSON-LD before publishing in your CMS.
 
-### 🔍 Technical SEO, Links & Schema
-- **Meta Tag Optimizer**: Live character count and status checks for Meta Title (`50–60` chars) and Meta Description (`140–160` chars).
-- **Link Analysis**: Tracks internal vs. external links against your target domain and validates link URLs in your document.
-- **FAQ Builder & JSON-LD Export**: Add or generate FAQs and copy ready-to-use `Article` + `FAQPage` Schema.org JSON-LD markup in one click.
+The content health and E-E-A-T scores are editorial aids, not Google metrics or ranking predictions. Treat keyword counts as a way to spot repetition, not a target to hit. Generating JSON-LD does not guarantee a rich result.
 
-### 🚀 Actionable Optimization Engine
-- **Prioritized Audit**: Categorizes feedback into **Critical Issues**, **SEO Improvements**, **SEO Enhancements**, and **E-E-A-T Suggestions**.
-- **Sentence-Level Diagnostics**: Detects very long sentences (`>35` words), long sentences (`>25` words), consecutive long sentences, passive voice, comma overload, and repetitive sentence openings—click any issue to scroll straight to it.
+## Optional AI assistance
 
-### 🤖 Optional Bring-Your-Own-Key (BYOK) AI Tab
-- **Multi-Provider Support**: Use your own **Google Gemini**, **OpenAI**, or **Custom** endpoint directly from the **AI** tab.
-- **AI Writing & SEO Tools**:
-  - Rewrite selected text (`Clarity`, `Make Precise`, `Expand Examples`, `Tone Expert`).
-  - Auto-generate Meta Titles, Meta Descriptions, and FAQs.
-  - Scan content for AI-generated patterns.
-- **Local-Only Key Storage**: API keys are stored solely in your browser's `localStorage` and sent directly to your chosen provider—never uploaded to any server.
+Open the **AI** tab and connect Google Gemini, OpenAI, or a custom endpoint with your own key. AI can suggest rewrites, draft titles and descriptions, and generate FAQ ideas. You can skip this setup and still use the editor and its built-in checks.
 
-### 💾 Local-First Storage, Import & Export
-- **Local Documents Drawer**: Create, switch, rename, and delete drafts stored directly in `localStorage`.
-- **Multi-Format Import & Export**: Import and export seamlessly across **Markdown (`.md`)**, **HTML (`.html`)**, **Plain Text (`.txt`)**, and **JSON Backup (`.json`)**, or copy Markdown directly to your clipboard.
+## Storage and privacy
 
----
+Drafts and AI settings are stored in your browser. There’s no account or cloud sync, so export important drafts before clearing browser data or moving to another device.
 
-## 🛠️ Tech Stack
+When you use an AI feature, the editor sends the text needed for that request to the provider or endpoint you choose. API keys are stored in browser local storage, which is not an encrypted vault. Avoid saving shared or production keys on a shared device.
 
-- **Framework**: React 19 + TypeScript
-- **Build Tool**: Vite 6
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
-- **AI SDK**: `@google/genai` (plus OpenAI & custom HTTP provider adapters)
+## Run locally
 
----
+Use a supported Node.js version; Node.js 22 is recommended.
 
-## 🚀 Getting Started
-
-### Prerequisites
-- **Node.js** (v18+ recommended)
-
-### Run Locally
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/shivang-rathod/seo-focus-content-editor.git
-   cd seo-focus-content-editor
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000` in your browser and start writing immediately.
-
-4. **Build for production**
-   ```bash
-   npm run build
-   ```
-   Static assets are output to `dist/` and can be hosted on any static hosting provider (Vercel, Netlify, Cloudflare Pages, GitHub Pages, etc.).
-
-> **Using AI Features (Optional):** No `.env` file is required. Open the **AI** tab in the editor sidebar, select your provider (Gemini, OpenAI, or Custom), and paste your own API key.
-
----
-
-## 📁 Project Structure
-
-```text
-├── index.html
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-└── src/
-    ├── main.tsx             # Application entry point
-    ├── App.tsx              # Root component
-    ├── ai/                  # AI prompt orchestration (rewrites, metadata, FAQs, detection)
-    ├── components/
-    │   ├── editor/          # ContentEditable rich text editor & formatting toolbar
-    │   └── layout/          # Local documents drawer & Insights/Keywords/SEO/AI/Optimize sidebar
-    ├── core/                # Client-side SEO, readability, E-E-A-T, keyword & sentence analyzers
-    ├── pages/               # Direct EditorPage workspace
-    ├── services/            # Local BYOK AI config, gateway & provider adapters
-    ├── types/               # TypeScript definitions for documents, editor metrics & AI config
-    └── utils/               # LocalStorage document manager & multi-format import/export helpers
+```bash
+git clone https://github.com/shivang-rathod/seo-focus-content-editor.git
+cd seo-focus-content-editor
+npm install
+npm run dev
 ```
 
----
+Open `http://localhost:3000`. Run `npm run build` to generate the static site in `dist/`, or `npm run preview` to preview the production build locally after building it.
 
-## 🔒 Privacy & Security
+Built with React, TypeScript, Vite, Tailwind CSS, and Lucide.
 
-- **100% Client-Side**: Documents and settings stay in your browser's `localStorage`.
-- **BYOK Note**: Because this app runs purely in the browser without a backend proxy, any API key you enter is stored in `localStorage` and sent directly from your browser to the selected AI provider. Use personal or domain/quota-restricted keys when deploying publicly.
+## Feedback
 
----
-
-## 📄 License
-
-Open source under the [MIT License](LICENSE). Contributions, issues, and feature requests are welcome!
+Found a bug or have an idea? [Open an issue](https://github.com/shivang-rathod/seo-focus-content-editor/issues). For bug reports, include your browser, the steps to reproduce the problem, and a short non-sensitive example. Please don’t include API keys or private drafts.
